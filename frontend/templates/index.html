@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Система оценки кредитных рисков{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <h1>Система оценки кредитных рисков</h1>
+        <p class="subtitle">
+            Интеллектуальная система на основе машинного обучения для оценки
+            кредитного риска с применением методов обработки несбалансированных данных
+        </p>
+
+        <div class="cta-buttons">
+            <a href="/scoring/new" class="btn btn-primary btn-large">Создать заявку</a>
+            <a href="/history" class="btn btn-secondary btn-large">История заявок</a>
+        </div>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 1 4 4c0 2.5-2.5 5-4 8s-4 5.5-4 8a4 4 0 0 1-4-4c0-2.5 2.5-5 4-8s4-5.5 4-8a4 4 0 0 1 4-4z"></path>
+                    <path d="M12 2v20"></path>
+                    <path d="M8 10h8"></path>
+                    <path d="M8 14h8"></path>
+                </svg>
+            </div>
+            <h3>Машинное обучение</h3>
+            <p>Современные алгоритмы XGBoost и LightGBM обеспечивают высокую точность оценки кредитных рисков</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+            </div>
+            <h3>Обработка дисбаланса</h3>
+            <p>Методы SMOTE и ADASYN эффективно работают с несбалансированными наборами данных</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                </svg>
+            </div>
+            <h3>Интерпретация</h3>
+            <p>SHAP-анализ позволяет понять, какие факторы влияют на решение модели</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+            </div>
+            <h3>История и аналитика</h3>
+            <p>Полное хранение заявок с возможностью экспорта данных и просмотра статистики</p>
+        </div>
+    </div>
+
+    <div class="api-info">
+        <h2>API Endpoints</h2>
+        <div class="endpoints">
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/</span>
+                <span class="description">Информация о системе</span>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/scoring/new</span>
+                <span class="description">Форма новой заявки</span>
+            </div>
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/api/score</span>
+                <span class="description">Оценка заявки</span>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/scoring/result/&lt;id&gt;</span>
+                <span class="description">Результат заявки</span>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/history</span>
+                <span class="description">История заявок</span>
+            </div>
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/api/export</span>
+                <span class="description">Экспорт в CSV</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 40px rgba(55, 39, 121, 0.08);
+    transform: translateY(-4px);
+}
+
+.feature-icon {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(55, 39, 121, 0.08);
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
+    color: var(--primary);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    background: var(--accent-gradient);
+    color: white;
+}
+
+.feature-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

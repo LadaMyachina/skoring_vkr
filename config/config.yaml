@@ -1,0 +1,105 @@
+app:
+  name: Система оценки кредитных рисков
+  version: 2.0.0
+  debug: true
+  host: 0.0.0.0
+  port: 5000
+
+database:
+  type: sqlite
+  path: backend/database/credit_risk.db
+
+model:
+  algorithm: xgboost
+  path: models/inference/model.pkl
+  scaler_path: models/inference/scaler.pkl
+  feature_names:
+    - person_age
+    - person_income
+    - person_home_ownership
+    - person_emp_length
+    - loan_intent
+    - loan_grade
+    - loan_amnt
+    - loan_int_rate
+    - cb_person_default_on_file
+    - cb_person_cred_hist_length
+    - region
+
+  categorical_features:
+    - person_home_ownership
+    - loan_intent
+    - loan_grade
+    - cb_person_default_on_file
+    - region
+
+  numerical_features:
+    - person_age
+    - person_income
+    - person_emp_length
+    - loan_amnt
+    - loan_int_rate
+    - cb_person_cred_hist_length
+
+preprocessing:
+  outlier_threshold: 10.0
+  imputation_strategy: median
+  age_min: 18
+  age_max: 100
+  default_region: "ДРУГИЕ_РЕГИОНЫ"
+
+scoring:
+  risk_thresholds:
+    high: 0.7
+    medium: 0.4
+    low: 0.0
+
+  # Сниженный порог для увеличения Recall (обнаружения дефолтов)
+  # При 0.18: Recall ~90%, Precision ~15-20%
+  credit_decision_threshold: 0.18
+
+imbalance_methods:
+  - smote
+  - adasyn
+  - random_oversampler
+  - random_undersampler
+  - smoteenn
+
+paths:
+  data_raw: data/raw
+  data_russian: data/raw/credit_data_russian.csv
+  data_processed: data/processed
+  data_synthetic: data/synthetic
+  models: models/inference
+  logs: logs
+
+russian_regions:
+  МОСКВА:
+    name_ru: Москва
+    income_multiplier: 1.8
+    weight: 0.15
+  САНКТ-ПЕТЕРБУРГ:
+    name_ru: Санкт-Петербург
+    income_multiplier: 1.5
+    weight: 0.08
+  МОСКОВСКАЯ_ОБЛАСТЬ:
+    name_ru: Московская область
+    income_multiplier: 1.2
+    weight: 0.07
+  СИБИРЬ:
+    name_ru: Сибирь
+    income_multiplier: 0.85
+    weight: 0.06
+  УРАЛ:
+    name_ru: Уральский регион
+    income_multiplier: 1.0
+    weight: 0.05
+  ДРУГИЕ_РЕГИОНЫ:
+    name_ru: Другие регионы
+    income_multiplier: 0.75
+    weight: 0.32
+
+currency:
+  unit: RUB
+  symbol: "₽"
+  conversion_note: Exchange-rate resilient (relative values)

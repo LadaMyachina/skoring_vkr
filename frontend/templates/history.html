@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}История заявок - Система оценки кредитных рисков{% endblock %}
+
+{% block content %}
+<div class="container history-container">
+    <h1>История кредитных заявок</h1>
+    <p class="subtitle">Все обработанные заявки системы</p>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-value">{{ total }}</span>
+            <span class="stat-label">Всего заявок</span>
+        </div>
+        <div class="stat-item approved">
+            <span class="stat-value">{{ approved }}</span>
+            <span class="stat-label">Одобрено</span>
+        </div>
+        <div class="stat-item rejected">
+            <span class="stat-value">{{ rejected }}</span>
+            <span class="stat-label">Отклонено</span>
+        </div>
+    </div>
+
+    <div class="filters">
+        <div class="filter-group">
+            <label for="riskFilter">Уровень риска:</label>
+            <select id="riskFilter">
+                <option value="">Все</option>
+                <option value="high">Высокий</option>
+                <option value="medium">Средний</option>
+                <option value="low">Низкий</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="decisionFilter">Решение:</label>
+            <select id="decisionFilter">
+                <option value="">Все</option>
+                <option value="approved">Одобрено</option>
+                <option value="rejected">Отклонено</option>
+            </select>
+        </div>
+        <button class="btn btn-secondary" onclick="applyFilters()">Применить</button>
+        <a href="/api/export" class="btn btn-primary">Экспорт CSV</a>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Дата</th>
+                    <th>Возраст</th>
+                    <th>Доход</th>
+                    <th>Сумма кредита</th>
+                    <th>Вероятность дефолта</th>
+                    <th>Риск</th>
+                    <th>Решение</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.id }}</td>
+                    <td>{{ app.timestamp[:10] if app.timestamp else '-' }}</td>
+                    <td>{{ app.client_data.person_age }}</td>
+                    <td>{{ "{:,.0f}".format(app.client_data.person_income | float) }} ₽</td>
+                    <td>{{ "{:,.0f}".format(app.client_data.loan_amnt | float) }} ₽</td>
+                    <td>{{ "%.2f" | format(app.prediction_result * 100) }}%</td>
+                    <td>
+                        <span class="risk-badge risk-{{ app.risk_level }}">
+                            {{ app.risk_level | risk_text }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="decision-badge decision-{{ app.credit_decision }}">
+                            {{ 'Одобрено' if app.credit_decision == 'approved' else 'Отклонено' }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="/scoring/result/{{ app.id }}" class="btn btn-small btn-secondary">Подробнее</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" class="empty-message">Нет данных для отображения</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if total > limit %}
+    <div class="pagination">
+        {% if offset > 0 %}
+        <a href="?limit={{ limit }}&offset={{ offset - limit }}" class="btn btn-secondary">← Предыдущая</a>
+        {% endif %}
+
+        <span class="page-info">
+            Показано {{ offset + 1 }} - {{ [offset + limit, total] | min }} из {{ total }}
+        </span>
+
+        {% if offset + limit < total %}
+        <a href="?limit={{ limit }}&offset={{ offset + limit }}" class="btn btn-secondary">Следующая →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function applyFilters() {
+        const riskLevel = document.getElementById('riskFilter').value;
+        const decision = document.getElementById('decisionFilter').value;
+
+        const params = new URLSearchParams();
+        if (riskLevel) params.append('risk_level', riskLevel);
+        if (decision) params.append('decision', decision);
+
+        window.location.href = '/history?' + params.toString();
+    }
+</script>
+{% endblock %}

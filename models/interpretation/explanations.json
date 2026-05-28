@@ -1,0 +1,327 @@
+[
+  {
+    "sample_idx": 0,
+    "prediction": 1,
+    "probability_default": 0.5300215482711792,
+    "probability_good": 0.4699784517288208,
+    "risk_level": "High",
+    "base_value": 0.5300215482711792,
+    "feature_contributions": [
+      {
+        "feature": "person_age",
+        "value": -1.423664259357398,
+        "shap_value": -0.22683984488248865
+      },
+      {
+        "feature": "person_income",
+        "value": -0.8810623874804354,
+        "shap_value": 0.2268398411571988
+      },
+      {
+        "feature": "person_home_ownership",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "person_emp_length",
+        "value": 5.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_intent",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_grade",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_amnt",
+        "value": -2.0438673389640694,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_int_rate",
+        "value": 0.17694228428853148,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_percent_income",
+        "value": -1.31381824560956,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "value": 0.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_cred_hist_length",
+        "value": -1.3764944032233708,
+        "shap_value": 0.0
+      }
+    ]
+  },
+  {
+    "sample_idx": 1,
+    "prediction": 1,
+    "probability_default": 0.8540911078453064,
+    "probability_good": 0.1459088921546936,
+    "risk_level": "High",
+    "base_value": 0.8540911078453064,
+    "feature_contributions": [
+      {
+        "feature": "person_income",
+        "value": -0.5449909106041178,
+        "shap_value": 0.2355015944689508
+      },
+      {
+        "feature": "person_age",
+        "value": 0.43328912241312056,
+        "shap_value": -0.23550159434477635
+      },
+      {
+        "feature": "person_home_ownership",
+        "value": 2.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "person_emp_length",
+        "value": 8.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_intent",
+        "value": 2.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_grade",
+        "value": 2.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_amnt",
+        "value": 0.5461993596858881,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_int_rate",
+        "value": 1.212137330686852,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_percent_income",
+        "value": 1.8309594699452374,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_cred_hist_length",
+        "value": 0.9176629354822469,
+        "shap_value": 0.0
+      }
+    ]
+  },
+  {
+    "sample_idx": 2,
+    "prediction": 1,
+    "probability_default": 0.6421191096305847,
+    "probability_good": 0.3578808903694153,
+    "risk_level": "High",
+    "base_value": 0.6421191096305847,
+    "feature_contributions": [
+      {
+        "feature": "person_age",
+        "value": -1.423664259357398,
+        "shap_value": -0.23827306826909647
+      },
+      {
+        "feature": "person_income",
+        "value": -0.8788119088406386,
+        "shap_value": 0.23827306454380787
+      },
+      {
+        "feature": "person_home_ownership",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "person_emp_length",
+        "value": 2.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_intent",
+        "value": 4.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_grade",
+        "value": 0.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_amnt",
+        "value": -1.929599690494218,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_int_rate",
+        "value": -1.1459906823546901,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_percent_income",
+        "value": -0.2655590070912942,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "value": 0.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_cred_hist_length",
+        "value": -1.3764944032233708,
+        "shap_value": 0.0
+      }
+    ]
+  },
+  {
+    "sample_idx": 3,
+    "prediction": 1,
+    "probability_default": 0.7862911820411682,
+    "probability_good": 0.2137088179588318,
+    "risk_level": "High",
+    "base_value": 0.7862911820411682,
+    "feature_contributions": [
+      {
+        "feature": "person_age",
+        "value": 1.671258043593466,
+        "shap_value": -0.24008290916681324
+      },
+      {
+        "feature": "person_income",
+        "value": -0.37470469352616215,
+        "shap_value": 0.24008290916681316
+      },
+      {
+        "feature": "person_home_ownership",
+        "value": 2.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "person_emp_length",
+        "value": 8.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_intent",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_grade",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_amnt",
+        "value": 0.5461993596858881,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_int_rate",
+        "value": 0.6002808336143621,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_percent_income",
+        "value": 1.1321199775997268,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "value": 0.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_cred_hist_length",
+        "value": -0.229415733870562,
+        "shap_value": 0.0
+      }
+    ]
+  },
+  {
+    "sample_idx": 4,
+    "prediction": 1,
+    "probability_default": 0.7767025232315063,
+    "probability_good": 0.22329747676849365,
+    "risk_level": "High",
+    "base_value": 0.7767025232315063,
+    "feature_contributions": [
+      {
+        "feature": "person_income",
+        "value": -0.31544208934484724,
+        "shap_value": 0.13864167643090217
+      },
+      {
+        "feature": "person_age",
+        "value": -0.8046797987672251,
+        "shap_value": -0.13864167581002024
+      },
+      {
+        "feature": "person_home_ownership",
+        "value": 2.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "person_emp_length",
+        "value": 6.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_intent",
+        "value": 4.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_grade",
+        "value": 1.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_amnt",
+        "value": 0.5461993596858881,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_int_rate",
+        "value": -0.07772231179028907,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "loan_percent_income",
+        "value": 0.8525841806615223,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_default_on_file",
+        "value": 0.0,
+        "shap_value": 0.0
+      },
+      {
+        "feature": "cb_person_cred_hist_length",
+        "value": 0.9176629354822469,
+        "shap_value": 0.0
+      }
+    ]
+  }
+]

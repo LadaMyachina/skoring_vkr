@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Результат оценки - Система оценки кредитных рисков{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Результат оценки кредитного риска</h1>
+    <p class="subtitle">Детальная информация о принятом решении</p>
+
+    <div class="card">
+        <div class="result-header">
+            <h2>Заявка #{{ application.id }}</h2>
+            <span class="timestamp">{{ application.timestamp }}</span>
+        </div>
+
+        <div class="risk-indicator risk-{{ application.risk_level }}">
+            <div class="risk-level">
+                Уровень риска: <strong>{{ application.risk_level | risk_text }}</strong>
+            </div>
+            <div class="probability">
+                Вероятность дефолта: <strong>{{ "%.2f" | format(application.prediction_result * 100) }}%</strong>
+            </div>
+        </div>
+
+        <div class="decision-box decision-{{ application.credit_decision }}">
+            <h3>Кредитное решение</h3>
+            <div class="decision-value">
+                {% if application.credit_decision == 'approved' %}
+                    ОДОБРЕНО
+                {% else %}
+                    ОТКАЗАНО
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="client-info">
+            <h3>Информация о клиенте</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Возраст:</span>
+                    <span class="value">{{ application.client_data.person_age }} лет</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Годовой доход:</span>
+                    <span class="value">{{ "{:,.0f}".format(application.client_data.person_income | float) }} ₽</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Тип жилья:</span>
+                    <span class="value">{{ application.client_data.person_home_ownership }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Стаж работы:</span>
+                    <span class="value">{{ application.client_data.person_emp_length }} лет</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Сумма кредита:</span>
+                    <span class="value">{{ "{:,.0f}".format(application.client_data.loan_amnt | float) }} ₽</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Процентная ставка:</span>
+                    <span class="value">{{ application.client_data.loan_int_rate }}%</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Цель кредита:</span>
+                    <span class="value">{{ application.client_data.loan_intent }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Кредитный рейтинг:</span>
+                    <span class="value">{{ application.client_data.loan_grade }}</span>
+                </div>
+            </div>
+        </div>
+
+        {% if application.shap_contributions and application.shap_contributions.contributions %}
+        <div class="shap-explanation">
+            <h3>Почему принято такое решение?</h3>
+            <p class="shap-summary">
+                Базовая вероятность дефолта: <strong>{{ "%.2f" | format(application.shap_contributions.base_value * 100) }}%</strong>
+                &nbsp;→&nbsp;
+                Итоговая: <strong>{{ "%.2f" | format(application.shap_contributions.probability_default * 100) }}%</strong>
+            </p>
+            <p class="shap-hint">
+                <span class="text-danger">Красные</span> факторы увеличивают риск дефолта,
+                <span class="text-success">зелёные</span> — снижают
+            </p>
+            <div class="shap-contributions" id="shapChart">
+                {% set max_abs = application.shap_contributions.contributions | map(attribute='abs_shap') | max %}
+                {% for item in application.shap_contributions.contributions %}
+                {% set pct = (item.abs_shap / max_abs * 100) if max_abs > 0 else 0 %}
+                {% set is_positive = item.shap_value > 0 %}
+                <div class="shap-row">
+                    <span class="shap-label">{{ item.display_name }}</span>
+                    <div class="shap-bar-container">
+                        <div class="shap-bar-bg">
+                            <div class="shap-bar-fill {% if is_positive %}shap-fill-positive{% else %}shap-fill-negative{% endif %}"
+                                 style="width: {{ pct }}%"></div>
+                        </div>
+                    </div>
+                    <span class="shap-value {% if is_positive %}text-danger{% else %}text-success{% endif %}">
+                        {% if is_positive %}+{% endif %}{{ "%.2f" | format(item.shap_value * 100) }}%
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="model-info">
+            <span class="model-version">Версия модели: {{ application.model_version }}</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="/" class="btn btn-primary">На главную</a>
+        <a href="/scoring/new" class="btn btn-secondary">Новая заявка</a>
+        <a href="/history" class="btn btn-secondary">История заявок</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% endblock %}

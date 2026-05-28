@@ -1,0 +1,13 @@
+{
+  "person_age": 23,
+  "person_income": 115000,
+  "person_home_ownership": "RENT",
+  "person_emp_length": 2.0,
+  "loan_intent": "EDUCATION",
+  "loan_grade": "A",
+  "loan_amnt": 35000,
+  "loan_int_rate": 7.9,
+  "loan_percent_income": 0.3,
+  "cb_person_default_on_file": "N",
+  "cb_person_cred_hist_length": 4
+}
